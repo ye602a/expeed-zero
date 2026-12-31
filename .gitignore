@@ -1,0 +1,19 @@
+# Local build artifacts & firmware binaries (never committed)
+*.BIN
+*.bin
+*.elf
+*.o
+*.a
+*.img
+*.dump
+*.jsonl
+*.log
+*.ppm
+__pycache__/
+.DS_Store
+Thumbs.db
+out/
+dist/
+build/
+results/
+scratch/
