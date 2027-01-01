@@ -20,7 +20,7 @@
 | **Google Sans Flex**（拉丁与数字） | `OFL-1.1` | [licenses/GoogleSansFlex-OFL.txt](licenses/GoogleSansFlex-OFL.txt) |
 | **Source Han Sans SC / 思源黑体 OTF**（中文） | `OFL-1.1` | [licenses/SourceHanSansSC-OFL.txt](licenses/SourceHanSansSC-OFL.txt) |
 
-> 注：早期 `P2.3–P3.0r1` 离线测试字模中曾引入等宽字符集用于辅助编码状态显示；正式开源代码前将在 `P3.1` 统一评估收口至纯 `Google Sans Flex + 思源黑体 OTF` 白名单，或按相同 `OFL-1.1` 规范补充完整许可原文。
+> 注：`v0.3.1`（`P3.1r1` / `P4.0r1`）裸机字模已全面收口回纯 `Google Sans Flex + 思源黑体 OTF` 双字族白名单（均为 `OFL-1.1`），彻底移除了早期 `P2.3–P3.0r1` 离线调试期残留的第三方等宽字族。
 
 ## 3. 明确排除的内容（Zero Vendor Assets）
 

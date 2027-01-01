@@ -60,11 +60,14 @@ Existing EXPEED 7 SAPP service-boot workflows run headless (dark screen) and req
 | **Capacitive Touch (`I2C0 0x55`)** | ✅ **Verified on Physical Z5II** | Confirmed hardware reset pin `8a` (60 ms INT), live TPL profile validation & `--touch-flip 3` coordinate mapping |
 | **Dual-Theme Touch UI Loop** | ✅ **Verified on Physical Z5II** | Boot preflight, bay menu, Obsidian/AstroNight themes, brightness selector & clean shutdown (`48.4 FPS` live in `P2.4`) |
 | **SD Slot 1 Read-Only Sector Bring-Up** | ✅ **Verified on Physical Z5II** | Read 256 GB exFAT MBR/VBR on physical Z5II (`P2.2r4`) with clean 1.8V rail & clock teardown |
-| **Incremental Dirty-Row 60.0 FPS + USB ≤ 2 ms** | 🧪 **Offline Audited · Live Pending** | `P3.0r1` verified 203/203 frames bit-exact (`PROGRESS` skips 84.2% rows); physical Z5II run scheduled next |
-| **Dark-Screen Read-Only `exFAT / FAT32` + `SHA-256`** | 🧪 **Offline Audited · Live Pending** | `P3.0r1` verified across 112 isolated 7-register teardown faults (incl. `SD1+0x114` PAD 1.8V bit); live run pending |
-| **Unplugged Battery-Only Auto-Boot (`AUTO`)** | 🧪 **Offline Audited · Gated (`HOLD`)** | Held until tethered `BENCH` track passes on real Z5II; includes `bootlog` ring-buffer telemetry |
-| **EX2270 Battery Telemetry / Physical Keys / Power-Off** | 🚧 **Not Yet Implemented** | Cold-state `EX2270` SPI confirmed disabled at SAPP entry; true battery % gate & software power-off pending |
-| **Transactional NOR Flash Backup / Flash / Restore** | 🚧 **Not Yet Implemented** | **0 bytes written to flash today**; gated behind battery safety lock, power-loss protocol & independent audit |
+| **Incremental Dirty-Row 60.0 FPS + USB ≤ 2 ms** | 🧪 **Dual-Audited Offline · Live Pending** | `P3.0r1`–`P4.0r1` verified 203/203 frames bit-exact (`PROGRESS` skips 84.2% rows); physical Z5II run scheduled next |
+| **Dark-Screen Read-Only `exFAT / FAT32` + `SHA-256`** | 🧪 **Dual-Audited Offline · Live Pending** | Verified across 112 isolated 7-register teardown faults (incl. `SD1+0x114` PAD 1.8V bit); live run pending |
+| **0-Write XIP NOR Check + `.zplugin` Scan + EX2270 Diag** | 🧪 **Dual-Audited Offline · Live Pending** | `P3.1r1` verifies `C 1.20` NOR fingerprint with 0 controller writes, scans `SAPLUGIN v6/v7` & snapshots EX2270 regs with a `DDR3` write fence |
+| **`v0.3.1` 100% FPW UIKIT Source-Aligned Engine** | 🧪 **Dual-Audited Offline · Live Pending** | Dedicated AstroNight `danger=#E2442F`, pure neutral `#0D0D0E/#17171A`, strict dual-font (`Google Sans Flex + Source Han Sans SC OTF`) |
+| **Stage-2 Chainloader (`1.5 MiB`) + RO NAND `SAPHIST2`** | 🧪 **Dual-Audited Offline · Live Pending** | `P4.0r1` breaks the 320 KiB SAPP ceiling via verified SD1 chainload + zero-write callback fence (`ZFlashCore PR #2` fix; `184/184` fuzz/CLI pass) |
+| **Unplugged Battery-Only Auto-Boot (`AUTO`)** | 🧪 **Dual-Audited Offline · Gated (`HOLD`)** | Held until tethered `BENCH` track passes on real Z5II; includes `bootlog` ring-buffer telemetry |
+| **EX2270 Battery Telemetry / Physical Keys / Power-Off** | 🚧 **Not Yet Implemented** | Cold-state `EX2270` SPI confirmed disabled at SAPP entry; waiting on live `ex2270-diag` register snapshot before bring-up |
+| **Transactional NOR Flash Backup / Flash / Restore** | 🚧 **Not Yet Implemented** | **0 bytes written to flash today**; gated behind battery safety lock, SD write safety design & independent audit |
 
 ---
 
@@ -78,24 +81,27 @@ Existing EXPEED 7 SAPP service-boot workflows run headless (dark screen) and req
   <img src="docs/assets/expeed_zero_p30_demo_60fps.webp" alt="EXPEED // 0 v0.3.0 60fps bare-metal UI walkthrough" width="88%" />
 </p>
 
-### Key Screens (`Obsidian` Darkroom & `AstroNight` Starfield)
+### Key Screens (`v0.3.1` 100% FPW UIKIT Aligned · `Obsidian` Darkroom & `AstroNight` Starfield)
 
 <table>
   <tr>
     <td width="50%"><img src="docs/assets/ui_01_boot_ready_obsidian.png" alt="Boot Preflight Ready - Obsidian" width="100%" /></td>
-    <td width="50%"><img src="docs/assets/ui_02_bay_obsidian.png" alt="Recovery Bay Home - Obsidian" width="100%" /></td>
+    <td width="50%"><img src="docs/assets/ui_v031_01_bay_obsidian.png" alt="Recovery Bay Home v0.3.1 - Obsidian" width="100%" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>1. Boot Preflight &amp; Mistouch Gate (Obsidian)</b><br>Pitch-black matte ground + vector totem + 100% locked entry</sub></td>
-    <td align="center"><sub><b>2. Recovery Bay Menu (Obsidian)</b><br>3.2" legible scale + honest live telemetry (battery <code>--%</code> until EX2270)</sub></td>
+    <td align="center"><sub><b>2. Recovery Bay Menu (<code>v0.3.1</code> · Obsidian)</b><br>Pure neutral <code>#0D0D0E/#17171A</code> + <code>#4CC984</code> emerald good + honest safe power-off card</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/assets/ui_03_settings_astronight.png" alt="Settings &amp; Body Profile - AstroNight" width="100%" /></td>
-    <td width="50%"><img src="docs/assets/ui_04_restore_progress.png" alt="Uninterruptible Progress View" width="100%" /></td>
+    <td width="50%"><img src="docs/assets/ui_v031_02_settings_astronight.png" alt="Settings &amp; Body Profile v0.3.1 - AstroNight" width="100%" /></td>
+    <td width="50%"><img src="docs/assets/ui_v031_03_confirm_astronight.png" alt="High-Risk Confirmation v0.3.1 - AstroNight Dedicated Danger Red" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>3. Theme, Brightness &amp; Body Profile (AstroNight)</b><br>Obsidian / AstroNight switch + 3 backlight tiers</sub></td>
-    <td align="center"><sub><b>4. Critical Operation Progress (Read-Only Simulation)</b><br>FPW <code>ScaleNeedle2B</code> vernier scale + 45° caution hatching</sub></td>
+    <td align="center"><sub><b>3. Theme, Brightness &amp; Live Body Profile (<code>v0.3.1</code> · AstroNight)</b><br>Live read-only NOR status, <code>.zplugin</code> count &amp; exact <code>#A9C66B</code> olive good</sub></td>
+    <td align="center"><sub><b>4. Critical Confirmation Gate (<code>v0.3.1</code> · AstroNight Danger Red)</b><br>Explicitly separates amber <code>signal (#E8A838)</code> from crimson <code>danger (#E2442F)</code></sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/assets/ui_v031_04_progress_astronight.png" alt="Uninterruptible Progress View v0.3.1 - AstroNight" width="66%" /><br><sub><b>5. Critical Operation Progress (<code>v0.3.1</code> Read-Only Simulation · AstroNight)</b><br>FPW <code>ScaleNeedle2B</code> vernier scale + aligned 100% endpoint + crimson 45° caution hatching</sub></td>
   </tr>
 </table>
 
@@ -109,7 +115,7 @@ Existing EXPEED 7 SAPP service-boot workflows run headless (dark screen) and req
 | **`P2.1`** | EL3 L2 cache + scalar double-buffer | `8.3–14.0 ms` | — | `60.0 FPS` (lean anim) | ✅ Physical Z5II |
 | **`P2.3r1`** | Full `v8` interactive UI (scalar) | `61.5 ms` | `140.1 ms` | `14.0 FPS` | ✅ Physical Z5II |
 | **`P2.4`** | **EL3 Native AdvSIMD NEON Kernel** | **`5.14 ms`** (`11.96×`) | **`24.8 ms`** | **`48.4 FPS`** | ✅ Physical Z5II |
-| **`P3.0r1`** | **NEON + Incremental Dirty-Row Tracking** | *Live pending* | *Live pending* | **`60.0 FPS`** (offline) | 🧪 1,015-item offline audit |
+| **`P3.0r1`–`P4.0r1`** | **NEON + Incremental Dirty-Row + Stage-2 Bay** | *Live pending* | *Live pending* | **`60.0 FPS`** (203/203 offline) | 🧪 Dual-audited `GO`, live pending |
 
 ---
 
@@ -117,6 +123,6 @@ Existing EXPEED 7 SAPP service-boot workflows run headless (dark screen) and req
 
 - **FPW UIKIT Source Alignment**: see [docs/FPW_UIKIT_EMBEDDED_SPEC.md](docs/FPW_UIKIT_EMBEDDED_SPEC.md) and [docs/fpw_uikit_embedded_tokens.json](docs/fpw_uikit_embedded_tokens.json), audited line-by-line against `fpw-ui-kit` (`tokens.rs`, `atelier/mod.rs`, `atelier/instruments.rs`, `motion.rs`).
 - **Upstream Emulator Contribution**: hardware findings for the Z5II I²C eye sensor & `8a` touch reset pin were contributed upstream in [emf37/z5ii-qemu#5](https://github.com/emf37/z5ii-qemu/pull/5).
-- **Source Release Plan**: firmware build sources will be cleaned, scrubbed of bench harnesses, verified for full `CC BY-NC-SA 4.0` compliance with `AnyZcam/ZFlashCore`, and published in a subsequent milestone after `P3.0r1` hardware validation.
+- **Source Release Plan**: all 3 `fpw-ui-kit` source deltas are now closed in `v0.3.1`; firmware build sources will be scrubbed of bench harnesses, verified for full `CC BY-NC-SA 4.0` compliance with `AnyZcam/ZFlashCore`, and published in a subsequent milestone after `P4.0r1` hardware validation.
 
 See [ROADMAP.md](ROADMAP.md), [NOTICE.md](NOTICE.md), and [LICENSE_MANIFEST.md](LICENSE_MANIFEST.md) for full details.
